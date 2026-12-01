@@ -1,7 +1,7 @@
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from utils.logger import logger
-
+import pytest_check as check
 
 def test_inventory(driver):
     try:
@@ -18,18 +18,21 @@ def test_inventory(driver):
 
         logger.info("Validando la presencia de productos en la página de inventario.")
         productos = inventory_page.obtener_productos()
-        assert len(productos) > 0
+        
+
+        check.is_true(len(productos) > 0, "Error: No se encontraron productos en el inventario.")
         logger.info(f"Se encontraron {len(productos)} productos en la página de inventario.")
 
-        assert inventory_page.obtener_nombre_primer_producto() == "Sauce Labs Backpack"
-        assert inventory_page.obtener_precio_primer_producto() == "$29.99"
-        logger.info("Validación de nombre y precio del primer producto exitosa.")
+
+        check.equal(inventory_page.obtener_nombre_primer_producto(), "Sauce Labs Backpack", "Error: El nombre del primer producto no coincide.")
+        check.equal(inventory_page.obtener_precio_primer_producto(), "$29.99", "Error: El precio del primer producto no coincide.")
+        logger.info("Validación de nombre y precio del primer producto finalizada.")
 
 
-        assert inventory_page.obtener_menu_visible() 
-        assert inventory_page.obtener_filtro_visible()
+        check.is_true(inventory_page.obtener_menu_visible(), "Error: El menú de navegación no está visible.")
+        check.is_true(inventory_page.obtener_filtro_visible(), "Error: El filtro de productos no está visible.")
 
-        logger.info("Validación de visibilidad del menú y filtro exitosa.")
+        logger.info("Validación de visibilidad del menú y filtro finalizada.")
 
     except Exception:
         logger.error("Ocurrió un error durante la ejecución del test de inventario.")

@@ -1,10 +1,7 @@
 #free_user_3LcDiPCRP33JWwthbRPNtqJY7C5   GETreqres.in/api/users?page=2  GETreqres.in/api/collections/products/recordsñ
 import requests
 import pytest
-
-
-
-
+import pytest_check as check
 
 
 def test_obtener_usuario(base_url, headers):
@@ -14,32 +11,29 @@ def test_obtener_usuario(base_url, headers):
     response = requests.get(url, headers=headers)
 
     # NIVEL 1: Código 200
-    assert response.status_code == 200, f"Error: Código esperado es 200, el obtenido es {response.status_code}"
-
+    check.equal(response.status_code, 200, f"Error: Código esperado es 200, el obtenido es {response.status_code}")
+    
     # NIVEL 2: Headers
-    assert "application/json" in response.headers["Content-Type"]
+    check.is_in("application/json", response.headers["Content-Type"], "Error: El Content-Type no es JSON")
 
     # NIVEL 3: Estructura
     data = response.json()
     
     # El json completo es un diccionario
-    assert isinstance(data, dict)
-    assert "data" in data
-    
-    # El valor de "data" es un diccionario que contiene los detalles del usuario
-    assert isinstance(data["data"], dict)
-    
-    assert "id" in data["data"]
-    assert "email" in data["data"]
+    check.is_true(isinstance(data, dict), "Error: El JSON no es un diccionario")
+    check.is_in("data", data, "Error: Falta la llave 'data'")
+
+    # El valor de data es un diccionario que contiene los detalles del usuario
+    check.is_true(isinstance(data["data"], dict), "Error: 'data' no es un diccionario")
+    check.is_in("id", data["data"], "Error: Falta el campo 'id'")
+    check.is_in("email", data["data"], "Error: Falta el campo 'email'")
 
     # NIVEL 4: Datos del usuario 
-    assert data["data"]["id"] == 2
-    assert data["data"]["email"] == "janet.weaver@reqres.in"
-
+    check.equal(data["data"]["id"], 2, "Error: El ID no es 2")
+    check.equal(data["data"]["email"], "janet.weaver@reqres.in", "Error: El email no coincide")
 
     # NIVEL 5 DE VALIDACION : Tiempo de respuesta
-    
-    assert response.elapsed.total_seconds() < 2
+    check.is_true(response.elapsed.total_seconds() < 2, "Error: La respuesta tardó 2 segundos o más")
 
 
 def test_crear_usuario(base_url, headers):
@@ -56,52 +50,41 @@ def test_crear_usuario(base_url, headers):
     response = requests.post(url, headers=headers, json=usuario)
 
     # NIVEL 1: Código 201
-    assert response.status_code == 201, f"Error: Código esperado es 201, el obtenido es {response.status_code}"
+    check.equal(response.status_code, 201, f"Error: Código esperado es 201, el obtenido es {response.status_code}")
     
     # NIVEL 2: Headers
-    assert "application/json" in response.headers["Content-Type"]
+    check.is_in("application/json", response.headers["Content-Type"], "Error: El Content-Type no es JSON")
 
     # NIVEL 3: Estructura
     data = response.json()
-    assert "email" in data
-    assert "id" in data
-    assert "last_name" in data
+    check.is_in("email", data, "Error: Falta el email en la respuesta")
+    check.is_in("id", data, "Error: Falta el ID en la respuesta")
+    check.is_in("last_name", data, "Error: Falta el apellido en la respuesta")
 
-    #NIVEL 4: Contenido 
+    # NIVEL 4: Contenido 
+    check.equal(data["email"], usuario["email"], "Error: El email de respuesta no coincide con el enviado")
+    check.equal(data["last_name"], usuario["last_name"], "Error: El apellido de respuesta no coincide")
+    check.is_not_none(data["id"], "Error: El ID devuelto es nulo")
 
-    assert data["email"] == usuario["email"]
-    assert data["last_name"] == usuario["last_name"]
-    assert data["id"] is not None
-
-
-    #NIVEL 5 DE VALIDACION : Tiempo de respuesta
-    assert response.elapsed.total_seconds() < 2
+    # NIVEL 5 DE VALIDACION : Tiempo de respuesta
+    check.is_true(response.elapsed.total_seconds() < 2, "Error: La respuesta tardó 2 segundos o más")
 
 
 
- 
-def eliminar_usuario(base_url, headers):
+def test_eliminar_usuario(base_url, headers): 
     
     url = f"{base_url}/users/2"
 
     response = requests.delete(url, headers=headers)
 
+    # NIVEL 1: Status Code 
+    check.equal(response.status_code, 204, f"Error: Código esperado 204, obtenido {response.status_code}")
 
-    #NIVEL 1 : STATUS CODE 
+    # NIVEL 2: Headers
+    check.is_not_in("Content-Type", response.headers, "Error: El header Content-Type no debería estar presente")
 
-    assert response.status_code == 204, f"Error: Código esperado 204, obtenido {response.status_code}"
+    # NIVEL 3 Y 4: Estructura y contenido
+    check.equal(len(response.content), 0, "Error: El cuerpo de la respuesta no está vacío")
 
-    #NIVEL 2 : HEADERS
-
-    assert "Content-Type" not in response.headers
-
-    #NIVEL 3 Y 4 : ESTRUCTURA Y CONTENIDO
-
-    assert len(response.content) == 0
-
-    #NIVEL 5 DE VALIDACION : Tiempo de respuesta
-
-    assert response.elapsed.total_seconds() < 2
-
-    
-
+    # NIVEL 5 DE VALIDACION : Tiempo de respuesta
+    check.is_true(response.elapsed.total_seconds() < 2, "Error: La respuesta tardó 2 segundos o más")

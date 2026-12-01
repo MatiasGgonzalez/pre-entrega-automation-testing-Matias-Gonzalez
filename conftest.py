@@ -40,14 +40,15 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call" and report.failed:
         driver = item.funcargs.get("driver")
 
-        carpeta = pathlib.Path("reports/screenshots")
-        carpeta.mkdir(parents=True, exist_ok=True)
-        archivo = carpeta / f"{item.name}.png"
+        if driver is not None:
+            carpeta = pathlib.Path("reports/screenshots")
+            carpeta.mkdir(parents=True, exist_ok=True)
+            archivo = carpeta / f"{item.name}.png"
 
-        driver.save_screenshot(str(archivo))
+            driver.save_screenshot(str(archivo))
 
-        imagen = base64.b64encode(archivo.read_bytes()).decode("utf-8")
-        report.extr = [ 
-            pytest_html.extras.image(imagen, name ="Screenshot")
-        ]
+            imagen = base64.b64encode(archivo.read_bytes()).decode("utf-8")
+            report.extr = [ 
+                pytest_html.extras.image(imagen, name ="Screenshot")
+            ]
         

@@ -2,7 +2,7 @@ from pages.login_page import LoginPage
 import pytest 
 from utils.reader import read_users_csv
 from utils.logger import logger
-
+import pytest_check as check
 
 #Traemos todos los usuarios del CSV y los usamos en el test de login exitoso.
 # Filtramos el CSV para que parametrize solo reciba al 'standard_user'

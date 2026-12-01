@@ -1,0 +1,31 @@
+2026-11-30 22:09:12,246 - INFO - Proyecto Final - Iniciando test de carrito.
+2026-11-30 22:09:12,262 - INFO - Proyecto Final - Navegando a la página de login.
+2026-11-30 22:09:12,263 - INFO - Proyecto Final - Realizando login con usuario estándar.
+2026-11-30 22:09:13,082 - INFO - Proyecto Final - Página de login cargada correctamente.
+2026-11-30 22:09:13,994 - INFO - Proyecto Final - Login exitoso, redirigido a la página de inventario.
+2026-11-30 22:09:13,994 - INFO - Proyecto Final - Obteniendo producto del archivo JSON para agregar al carrito.
+2026-11-30 22:09:13,996 - INFO - Proyecto Final - Agregando producto 'Sauce Labs Backpack' al carrito.
+2026-11-30 22:09:14,333 - INFO - Proyecto Final - Navegando al carrito para verificar el producto agregado.
+2026-11-30 22:09:14,509 - INFO - Proyecto Final - Validando que el producto agregado esté presente en el carrito.
+2026-11-30 22:09:14,572 - INFO - Proyecto Final - Validando que el nombre del producto en el carrito sea el mismo que el del JSON.
+2026-11-30 22:09:14,605 - INFO - Proyecto Final - Validando que el precio del producto en el carrito sea el mismo que el del JSON.
+2026-11-30 22:09:19,417 - INFO - Proyecto Final - Iniciando test de inventario.
+2026-11-30 22:09:19,417 - INFO - Proyecto Final - Navegando a la página de login.
+2026-11-30 22:09:20,100 - INFO - Proyecto Final - Realizando login con usuario estándar.
+2026-11-30 22:09:20,788 - INFO - Proyecto Final - Login exitoso, redirigido a la página de inventario.
+2026-11-30 22:09:20,788 - INFO - Proyecto Final - Validando la presencia de productos en la página de inventario.
+2026-11-30 22:09:20,921 - INFO - Proyecto Final - Se encontraron 6 productos en la página de inventario.
+2026-11-30 22:09:21,032 - INFO - Proyecto Final - Validación de nombre y precio del primer producto finalizada.
+2026-11-30 22:09:21,092 - INFO - Proyecto Final - Validación de visibilidad del menú y filtro finalizada.
+2026-11-30 22:09:36,320 - INFO - Proyecto Final - Ejecutando test_login_exitoso con usuario: standard_user
+2026-11-30 22:09:36,932 - INFO - Proyecto Final - Pagina de login cargada correctamente.
+2026-11-30 22:09:37,530 - INFO - Proyecto Final - Credenciales ingresadas 
+2026-11-30 22:09:37,685 - INFO - Proyecto Final - Login exitoso, redirigido a la página de inventario.
+2026-11-30 22:09:45,278 - INFO - Proyecto Final - Ejecutando test_login_usuario_bloqueado con usuario: locked_out_user
+2026-11-30 22:09:46,533 - INFO - Proyecto Final - Credenciales ingresadas 
+2026-11-30 22:09:46,552 - INFO - Proyecto Final - Usuario bloqueado, no se pudo ingresar al inventario.
+2026-11-30 22:09:51,393 - INFO - Proyecto Final - Ejecutando test_usuario_inexistente
+2026-11-30 22:09:52,430 - INFO - Proyecto Final - Credenciales ingresadas 
+2026-11-30 22:09:52,446 - INFO - Proyecto Final - Usuario inexistente, no se pudo ingresar al inventario.
+2026-11-30 22:09:57,539 - INFO - Proyecto Final - Ejecutando test_login_usuario_mal_escrito
+2026-11-30 22:09:58,667 - INFO - Proyecto Final - Credenciales ingresadas 

@@ -2,14 +2,13 @@ from selenium import webdriver
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
-from  utils.reader import reader_productos_json
+from utils.reader import reader_productos_json
 from utils.logger import logger
-
+import pytest_check as check
 
 
 def test_cart(driver):
     try:
-            
         logger.info("Iniciando test de carrito.")
         login_page = LoginPage(driver)
         logger.info("Navegando a la página de login.")
@@ -33,17 +32,15 @@ def test_cart(driver):
         inventory_page.ir_al_carrito()
 
         logger.info("Validando que el producto agregado esté presente en el carrito.")
-        assert inventory_page.obtener_contador_carrito() == "1"
+        check.equal(inventory_page.obtener_contador_carrito(), "1", "Error: el contador del carrito no es 1")
 
         logger.info("Validando que el nombre del producto en el carrito sea el mismo que el del JSON.")
-        assert cart_page.obtener_nombre_producto() == nombre_producto
+        check.equal(cart_page.obtener_nombre_producto(), nombre_producto, "Error: el nombre del producto no coincide")
 
         logger.info("Validando que el precio del producto en el carrito sea el mismo que el del JSON.")
-        assert cart_page.obtener_precio_productos() == producto["precio"]
+        check.equal(cart_page.obtener_precio_productos(), producto["precio"], "Error: el precio del producto no coincide")
 
     except Exception:
-        logger.error("Ocurrió un error durante la ejecución del test de carrito.")
+        logger.error("Ocurrio un error durante la ejecución del test de carrito.")
         raise
-
-
     
