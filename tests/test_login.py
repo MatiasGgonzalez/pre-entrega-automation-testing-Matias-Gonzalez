@@ -60,5 +60,5 @@ def test_login_usuario_mal_escrito(driver):
     logger.info("Credenciales ingresadas ")
     
     
-    assert "https://www.saucedemo.com/inventory.html" in driver.current_url
+    check.is_not_in("https://www.saucedemo.com/inventory.html", driver.current_url, "Error: El usuario invalido logro entrar.")
     logger.info("Usuario mal escrito, login fallido, no se pudo ingresar al inventario.")
