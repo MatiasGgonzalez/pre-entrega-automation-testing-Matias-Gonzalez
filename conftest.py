@@ -8,7 +8,12 @@ import base64
 @pytest.fixture
 def driver():
     options = webdriver.ChromeOptions()
-    options.add_argument("--ingcognito") 
+    options.add_argument("--incognito") 
+
+    options.add_argument("--headless=new") 
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    
     driver = webdriver.Chrome(options=options)
     
 
